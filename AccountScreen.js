@@ -2,12 +2,38 @@
 
 import React from "react";
 import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native";
-import data from "../assets/jsonData/AccountData.json";
-
-
+import data from "../assets/jsonData/account-data.json";
+/**
+ * Экран личного кабинета пользователя.
+ * Отображает информацию профиля и кнопки навигации к основным функциям.
+ *
+ * @component
+ * @param {Object} props - Пропсы компонента
+ * @param {Object} props.navigation - React Navigation объект для управления навигацией между экранами
+ * @returns {JSX.Element} Отрендеренный экран личного кабинета
+ *
+ * @example
+ * <AccountScreen navigation={navigation} />
+ */
 export default function AccountScreen({ navigation }) {
-  return (
-    <View style={styles.container}>
+  const handleNavigateToPayment = () => {
+  try {
+    navigation.navigate("Payment");
+  } catch (error) {
+    console.error("Ошибка навигации на Payment", error);
+  }
+};
+
+const handleNavigateToFavorites = () => {
+  try {
+    navigation.navigate("Favorites");
+  } catch (error) {
+    console.error("Ошибка навигации на Favorites", error);
+  }
+};
+
+return (
+  <View style={styles.container}>
       <Text style={styles.header}>Мой аккаунт</Text>
 
       {/* Фото и ID */}
@@ -22,21 +48,21 @@ export default function AccountScreen({ navigation }) {
       </View>
 
       {/* Кнопка "Мои записи" */}
-      <TouchableOpacity style={styles.myRecordsButton}
-      onPress={() => navigation.navigate('MyRecords')}
-      >
-        <Text style={styles.myRecordsText}>Мои записи</Text>
-      </TouchableOpacity>
+     <TouchableOpacity
+      style={styles.myRecordsButton}
+      onPress={handleNavigateToPayment}
+    >
+      <Text style={styles.myRecordsText}>Оплата</Text>
+    </TouchableOpacity>
 
-      <TouchableOpacity style={styles.myRecordsButton}>
-          <Text style={styles.myRecordsText}>Оплата</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity style={styles.myRecordsButton}>
-          <Text style={styles.myRecordsText}>Избранное</Text>
-        </TouchableOpacity>
-    </View>
-  );
+    <TouchableOpacity
+      style={styles.myRecordsButton}
+      onPress={handleNavigateToFavorites}
+    >
+      <Text style={styles.myRecordsText}>Избранное</Text>
+    </TouchableOpacity>
+  </View>
+);
 }
 
 const styles = StyleSheet.create({
@@ -70,7 +96,7 @@ const styles = StyleSheet.create({
   avatar: {
     width: 50,
     height: 50,
-    borderRadius: 50
+    borderRadius: 50,
   },
   userInfo: {
     alignItems: "stretch",
@@ -94,28 +120,5 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "bold",
   },
-  blocksContainer: {
-    flexDirection: "col",
-    justifyContent: "space-between",
-    width: "90%",
-    marginTop: 40
-  },
-  block: {
-    backgroundColor: "#E8F0FC",
-    borderRadius: 20,
-    flex: 1,
-    marginHorizontal: 10,
-    paddingVertical: 40,
-    alignItems: "center",
-    justifyContent: "center",
-    shadowColor: "#000",
-    shadowOpacity: 0.1,
-    shadowRadius: 5,
-    elevation: 3,
-  },
-  blockText: {
-    fontSize: 20,
-    fontWeight: "600",
-    color: "#85b3f7ff",
-  },
+  // ✅ Удалены неиспользуемые стили: blocksContainer, block, blockText
 });

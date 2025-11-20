@@ -120,5 +120,11 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "bold",
   },
-  // ✅ Удалены неиспользуемые стили: blocksContainer, block, blockText
+    blocksContainer: {
+    flexDirection: "column",  // исправлено название
+    justifyContent: "space-between",
+    width: "90%",
+    marginTop: 40
+  },
+  // ✅ Удалены неиспользуемые стили: , block, blockText
 });
